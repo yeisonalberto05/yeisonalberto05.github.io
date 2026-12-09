@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the soccer store</title> 
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #00ff00, #ff9900);
+            color: white;
+            text-align: center;
+        }
+        /* Contenedor principal */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        /* Estilos de los productos */
+        .product {
+            background: white;
+            color: black;
+            border-radius: 10px;
+            padding: 15px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        /* Estilos de los botones */
+        .button {
+            background: orange;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .button:hover {
+            background: darkorange;
+        }
+        /* Estilos del carrito */
+        #cart {
+            margin-top: 20px;
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: left;
+            display: none;
+        }
+        /* Estilos del formulario de inicio de sesión */
+        #login-form {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            margin: 100px auto;
+        }
+        #login-form input {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            border-radius: 5px;
+            border: none;
+        }
+    </style>
+    <script>
+        let cart = [];
+        let isLoggedIn = false; // Variable para verificar si el usuario está logueado
+
+        function showLoginForm() {
+            document.getElementById("login-form").style.display = "block";
+        }
+
+        function hideLoginForm() {
+            document.getElementById("login-form").style.display = "none";
+        }
+
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            // Aquí puedes agregar una validación más sofisticada, como verificar en una base de datos
+            if (username === "yeisonalberto05@gmail.com" && password === "yeison 10") {
+                isLoggedIn = true;
+                alert("¡Bienvenido, " + username + "!");
+                hideLoginForm();
+                showStore();
+            } else {
+                alert("Usuario o contraseña incorrectos.");
+            }
+        }
+
+        function showStore() {
+            document.getElementById("store").style.display = "block";
+        }
+
+        function addProduct() {
+            let productName = prompt("Ingrese el nombre del producto:");
+            let productPrice = prompt("Ingrese el precio del producto:");
+            let productImage = prompt("Ingrese la URL de la imagen del producto:");
+            
+            if (productName && productPrice && productImage) {
+                let productContainer = document.getElementById("products");
+                let newProduct = document.createElement("div");
+                newProduct.classList.add("product");
+                newProduct.innerHTML = `
+                    <img src="${productImage}" alt="${productName}">
+                    <h2>${productName}</h2>
+                    <p>$${productPrice}</p>
+                    <button class="button" onclick="addToCart('${productName}', ${productPrice})">Agregar al carrito</button>
+                `;
+                productContainer.appendChild(newProduct);
+            } else {
+                alert("Por favor, ingrese todos los datos del producto.");
+            }
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+        }
+
+        function updateCart() {
+            let cartContainer = document.getElementById("cart");
+            cartContainer.innerHTML = "<h2>Carrito de Compras</h2>";
+            cart.forEach((item, index) => {
+                cartContainer.innerHTML += `<p>${item.name} - $${item.price} <button onclick="removeFromCart(${index})">Eliminar</button></p>`;
+            });
+            cartContainer.style.display = "block";
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        window.onload = function() {
+            showLoginForm(); // Mostrar formulario de login al cargar la página
+        }
+    </script>
+</head>
+<body>
+    <div id="login-form" style="display: none;">
+        <h2>Iniciar Sesión</h2>
+        <input type="text" id="username" placeholder="Usuario" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <button class="button" onclick="login()">Iniciar sesión</button>
+    </div>
+
+    <div id="store" style="display: none;">
+        <h1>the soccer store</h1> <!-- Cambié el nombre aquí -->
+        <button class="button" onclick="addProduct()">Agregar Nuevo Producto</button>
+        <div class="container" id="products">
+            
+            <!-- Producto: Balón de fútbol -->
+            <div class="product">
+                <img src="https://a1.soysuper.com/ed1b2976929f6810724f7a39616e6b54.1500.0.0.0.wmark.a6a3c7c2.jpg" alt="Balón de fútbol">
+                <h2>Balón de Fútbol</h2>
+                <p>$250.00</p>
+                <button class="button" onclick="addToCart('Balón de Fútbol', 25)">Agregar al carrito</button>
+            </div>
+            
+            <!-- Producto: Botines de fútbol -->
+            <div class="product">
+                <img src="https://elmarketingdeportivo.com/wp-content/uploads/2022/11/Captura-de-Pantalla-2022-11-19-a-las-10.25.22-a.-m..png" alt="Botines de fútbol">
+                <h2>Botines de Fútbol</h2>
+                <p>$750.00</p>
+                <button class="button" onclick="addToCart('Botines de Fútbol', 75)">Agregar al carrito</button>
+            </div>
+
+            <!-- Producto: Camiseta de fútbol -->
+            <div class="product">
+                <img src="https://www.dexter.com.ar/on/demandware.static/-/Sites-365-dabra-catalog/default/dw3691005c/products/ADIX7791/ADIX7791-2.JPG" alt="Camiseta de fútbol">
+                <h2>Camiseta Oficial</h2>
+                <p>$500.00</p>
+                <button class="button" onclick="addToCart('Camiseta Oficial', 50)">Agregar al carrito</button>
+            </div>
+
+            <!-- Producto: guantes de portero -->
+            <div class="product">
+                <img src="https://th.bing.com/th/id/OIP.45CmQZBpJfBqxJnohhwvXwHaHa?rs=1&pid=ImgDetMain" alt="guantes de portero">
+                <h2>guantes de portero </h2>
+                <p>$180.00</p>
+                <button class="button" onclick="addToCart('guantes de portero ', 25)">Agregar al carrito</button>
+            </div>
+
+            <!-- Producto: calcetas de futbol  -->
+            <div class="product">
+                <img src="https://http2.mlstatic.com/D_NQ_NP_920850-MLM72693281645_112023-O.webp" alt="calcetas de futbol" >
+                <h2>calcetas de futbol </h2>
+                <p>$120.00</p>
+                <button class="button" onclick="addToCart('calcetas de futbol ', 25)">Agregar al carrito</button>
+            </div>
+
+        </div>
+        <div id="cart"></div>
+    </div>
+</body>
+</html>
